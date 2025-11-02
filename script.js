@@ -36,5 +36,20 @@ function addTask(){
   console.log('tasks',tasks)
   // add task之后自动清空task input里面的内容
   taskInput.value = '';
+  renderTasks();
 
+}
+function renderTasks(){
+  const taskList = document.getElementById('taskList');
+  // 清除之前的UL列表中的内容避免后续储存时出现重复
+  taskList.innerHTML = '';
+
+  for(let i = 0; i < tasks.length; i++){
+    const item = tasks[i]
+    const li = document.createElement('li');
+    li.className = `task ${item.importance}`
+    li.textContent = `${item.task} (priority ${item.priority})`
+    taskList.appendChild(li)
+  }
+  
 }
